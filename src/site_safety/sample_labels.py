@@ -50,25 +50,28 @@ def load_detectors():
     return dets
 
 
-def blur_faces(img, boxes, detectors):
+HEAD_CLASSES = {"helmet", "no-helmet"}   # head/helmet boxes from labels
+BLUR_K = (51, 51)
+
+
+def _blur_region(img, x1, y1, x2, y2, pad=0.15):
     h, w = img.shape[:2]
-    regions = []
+    px, py = int((x2 - x1) * pad), int((y2 - y1) * pad)
+    x1, y1 = max(0, x1 - px), max(0, y1 - py)
+    x2, y2 = min(w, x2 + px), min(h, y2 + py)
+    if x2 > x1 and y2 > y1:
+        img[y1:y2, x1:x2] = cv2.GaussianBlur(img[y1:y2, x1:x2], BLUR_K, 0)
+
+
+def blur_faces(img, boxes, detectors):
+    """Blur Haar-detected faces plus every helmet/no-helmet box, before drawing."""
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     for det in detectors:
-        for x, y, bw, bh in det.detectMultiScale(gray, 1.1, 3, minSize=(12, 12)):
-            regions.append((x, y, x + bw, y + bh))
-    for cls, x1, y1, x2, y2 in boxes:  # head boxes from labels
-        if cls == "no-helmet":
-            regions.append((x1, y1, x2, y2))
-        elif cls == "helmet":  # face sits under the helmet
-            bh = y2 - y1
-            regions.append((x1, y1 + bh // 2, x2, y2 + bh // 2))
-    for x1, y1, x2, y2 in regions:
-        pw, ph = (x2 - x1) // 5, (y2 - y1) // 5
-        x1, y1, x2, y2 = max(0, x1 - pw), max(0, y1 - ph), min(w, x2 + pw), min(h, y2 + ph)
-        if x2 > x1 and y2 > y1:
-            k = max(15, ((x2 - x1) // 2) | 1)
-            img[y1:y2, x1:x2] = cv2.GaussianBlur(img[y1:y2, x1:x2], (k, k), 0)
+        for (x, y, w, h) in det.detectMultiScale(gray, 1.1, 3, minSize=(20, 20)):
+            _blur_region(img, x, y, x + w, y + h)
+    for cls, x1, y1, x2, y2 in boxes:
+        if cls in HEAD_CLASSES:
+            _blur_region(img, x1, y1, x2, y2)
     return img
 
 
@@ -140,4 +143,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main() 
+
