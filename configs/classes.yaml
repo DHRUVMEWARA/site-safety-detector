@@ -1,0 +1,19 @@
+# Unified class map: id -> name
+names:
+  0: helmet
+  1: no_helmet
+  2: vest
+  3: person
+
+# Source-dataset class name -> unified name (null = drop those boxes)
+map:
+  worker-safety:        # dataset A
+    helmet: helmet
+    no-helmet: no_helmet
+    vest: vest
+    person: person
+    no-vest: null
+   hard-hat-workers:     # dataset B (v10 raw_AllClasses)
+    helmet: helmet
+    head: no_helmet     # bare head = worker without a helmet
+    person: person

@@ -28,3 +28,4 @@ Both are on Roboflow Universe. Check the licence again before training or redist
 | vest | 3217 | 141 | 129 | 3487 |
 | **images** | 2991 | 119 | 90 | **3,200** |
 
+| B | Hard Hat Workers (v10, raw_AllClasses) | https://universe.roboflow.com/joseph-nelson/hard-hat-workers | Public Domain | 7,035 images |
