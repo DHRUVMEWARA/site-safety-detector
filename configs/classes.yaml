@@ -13,7 +13,7 @@ map:
     vest: vest
     person: person
     no-vest: null
-   hard-hat-workers:     # dataset B (v10 raw_AllClasses)
+  hard-hat-workers:     # dataset B (v10 raw_AllClasses)
     helmet: helmet
     head: no_helmet     # bare head = worker without a helmet
     person: person

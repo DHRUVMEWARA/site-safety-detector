@@ -28,4 +28,29 @@ Both are on Roboflow Universe. Check the licence again before training or redist
 | vest | 3217 | 141 | 129 | 3487 |
 | **images** | 2991 | 119 | 90 | **3,200** |
 
-| B | Hard Hat Workers (v10, raw_AllClasses) | https://universe.roboflow.com/joseph-nelson/hard-hat-workers | Public Domain | 7,035 images |
+
+## Dataset B counts (downloaded 2026-12-15)
+
+7,035 images, 27,041 boxes, YOLO format in `data/raw/B/`.
+
+| Class | train | valid | test | Total boxes |
+|---|---|---|---|---|
+| head | 4612 | 1339 | 726 | 6677 |
+| helmet | 13919 | 3913 | 1917 | 19749 |
+| person | 450 | 101 | 64 | 615 |
+| **images** | 4916 | 1413 | 706 | **7,035** |
+
+
+
+## Dataset B counts (downloaded 2026-12-15)
+
+7,035 images, 27,041 boxes, YOLO format in `data/raw/B/`.
+
+| Class | train | valid | test | Total boxes |
+|---|---|---|---|---|
+| head | 4612 | 1339 | 726 | 6677 |
+| helmet | 13919 | 3913 | 1917 | 19749 |
+| person | 450 | 101 | 64 | 615 |
+| **images** | 4916 | 1413 | 706 | **7,035** |
+
+
