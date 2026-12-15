@@ -1,0 +1,8 @@
+train: processed/train/images
+val: processed/val/images
+test: processed/test/images
+names:
+  0: helmet
+  1: no_helmet
+  2: vest
+  3: person
