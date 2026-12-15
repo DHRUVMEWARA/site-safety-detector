@@ -51,7 +51,13 @@ def main() -> None:
                         if new is None:
                             continue                  # dropped class (e.g. no-vest)
                         counts[s][new] += 1
-                        out.append(" ".join([str(new)] + p[1:]))
+                        vals = p[1:]
+                        if len(vals) > 4:  # polygon -> bbox
+                            xs = [float(v) for v in vals[0::2]]
+                            ys = [float(v) for v in vals[1::2]]
+                            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+                            vals = [f'{(x0 + x1) / 2:.6f}', f'{(y0 + y1) / 2:.6f}', f'{x1 - x0:.6f}', f'{y1 - y0:.6f}']
+                        out.append(" ".join([str(new)] + vals))
                 (OUT / s / "labels" / f"{stem}.txt").write_text("\n".join(out))
                 n_imgs[s] += 1
     (OUT / "data.yaml").write_text(yaml.safe_dump(
