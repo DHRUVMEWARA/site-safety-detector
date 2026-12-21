@@ -2,3 +2,8 @@ data/
 runs/
 *.pt
 .env
+
+*.zip
+data/
+runs/
+*.pt
