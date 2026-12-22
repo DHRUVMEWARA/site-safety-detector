@@ -19,3 +19,8 @@
 - Weakest class: vest (mAP50 0.799, recall 0.713), then person.
 - Possible reason (not yet checked): vest has the fewest instances; inconsistent labels could also contribute.
 - Next experiment: review vest and person labels, then train longer with the same model and data split.
+
+![Training curves](v1_before_results.svg)
+![Confusion matrix (test)](v1_before_confusion_matrix.svg)
+![Training curves](v1_before_results.svg)
+![Confusion matrix (test)](v1_before_confusion_matrix.svg)
