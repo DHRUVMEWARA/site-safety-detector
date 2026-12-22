@@ -21,3 +21,12 @@ app/
 docs/                 # data_sources.md
 .github/workflows/
 ```
+
+## Data
+- **Sources (public datasets only):**
+  - <dataset 1 name> - <link> - <license>
+  - <dataset 2 name> - <link> - <license>
+- **Classes (4):** helmet, no_helmet, vest, person
+- **Split:** 10,235 images; train 7,164 / val 1,535 / test 1,536 (70/15/15)
+- **Privacy:** only public datasets are used; faces are blurred.
+- Details: [docs/data_stats.md](docs/data_stats.md)

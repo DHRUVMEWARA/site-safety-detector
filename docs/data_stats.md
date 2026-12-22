@@ -1,11 +1,20 @@
-# Box counts per class and split
+﻿# Data statistics
 
-Split: 70/15/15 by image, seed 42, by `scripts/split.py` (data in `data/processed/`).
+## Images per split
+| Split | Images | %      |
+|-------|--------|--------|
+| train | 7,164  | 70.0%  |
+| val   | 1,535  | 15.0%  |
+| test  | 1,536  | 15.0%  |
+| total | 10,235 | 100.0% |
 
-| Class | train | val | test | Total boxes |
-|---|---|---|---|---|
-| helmet | 18719 | 3913 | 3890 | 26522 |
-| no_helmet | 4756 | 1000 | 1238 | 6994 |
-| vest | 2416 | 610 | 461 | 3487 |
-| person | 5691 | 1299 | 1163 | 8153 |
-| **images** | 7164 | 1535 | 1536 | **10,235** |
+## Boxes per class (all splits)
+| Class     | Boxes  | %      |
+|-----------|--------|--------|
+| helmet    | 26,520 | 58.7%  |
+| no_helmet | 6,994  | 15.5%  |
+| vest      | 3,487  | 7.7%   |
+| person    | 8,153  | 18.1%  |
+| total     | 45,154 | 100.0% |
+
+The classes are imbalanced: helmet has about 7.6 times as many boxes as vest.
