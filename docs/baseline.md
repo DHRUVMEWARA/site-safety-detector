@@ -1,6 +1,25 @@
-﻿> Superseded: these numbers were inflated by data leakage. See README.
+﻿# Baseline
 
-# Baseline: v1_before
+## Current results (leak-free split, test set)
+
+| Class     | v1_clean mAP50 (10 ep) | v2_clean mAP50 (50 ep) | Change |
+|-----------|------------------------|------------------------|--------|
+| all       | 0.847                  | 0.879                  | +0.032 |
+| helmet    | 0.939                  | 0.948                  | +0.009 |
+| no_helmet | 0.902                  | 0.924                  | +0.022 |
+| vest      | 0.760                  | 0.800                  | +0.040 |
+| person    | -                      | 0.846                  | -      |
+
+## Weakest class: vest (v2_clean mAP50 0.800)
+- Vest is the smallest class: 3,487 of 45,154 boxes (7.7%).
+- Only dataset A has vest labels, so any vest visible in a dataset B image is unlabelled (likely cause, not yet checked).
+- Next: inspect dataset B images for unlabelled vests, label a sample, and re-run on the same split.
+
+## Invalid results (train/test leakage)
+
+**Do not quote 0.869 (v1_before) or 0.905 (v2_50ep).** The split was made by image, and 380 test source photos were also in train. The v1_before record is kept below for history only.
+
+### v1_before (INVALID)
 
 - Model: YOLOv8n (pretrained yolov8n.pt)
 - Training: 10 epochs, imgsz 640, batch 16, seed 42, Colab T4
@@ -22,8 +41,5 @@
 - Possible reason (not yet checked): vest has the fewest instances; inconsistent labels could also contribute.
 - Next experiment: review vest and person labels, then train longer with the same model and data split.
 
-![Training curves](v1_before_results.svg)
-![Confusion matrix (test)](v1_before_confusion_matrix.svg)
-![Training curves](v1_before_results.svg)
-![Confusion matrix (test)](v1_before_confusion_matrix.svg)
-
+![Training curves (invalid)](v1_before_results.svg)
+![Confusion matrix (invalid)](v1_before_confusion_matrix.svg)
