@@ -1,4 +1,6 @@
-﻿# Baseline: v1_before
+﻿> Superseded: these numbers were inflated by data leakage. See README.
+
+# Baseline: v1_before
 
 - Model: YOLOv8n (pretrained yolov8n.pt)
 - Training: 10 epochs, imgsz 640, batch 16, seed 42, Colab T4
@@ -24,3 +26,4 @@
 ![Confusion matrix (test)](v1_before_confusion_matrix.svg)
 ![Training curves](v1_before_results.svg)
 ![Confusion matrix (test)](v1_before_confusion_matrix.svg)
+

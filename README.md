@@ -27,16 +27,22 @@ docs/                 # data_sources.md
   - <dataset 1 name> - <link> - <license>
   - <dataset 2 name> - <link> - <license>
 - **Classes (4):** helmet, no_helmet, vest, person
-- **Split:** 10,235 images; train 7,164 / val 1,535 / test 1,536 (70/15/15)
+- **Split:** 10,235 images; train 7,165 / val 1,535 / test 1,535 (70/15/15)
 - **Privacy:** only public datasets are used; faces are blurred.
 - Details: [docs/data_stats.md](docs/data_stats.md)
 
 ## Results (test split)
-> These numbers are inflated by train/test leakage. Re-evaluation in progress.
-| Model              | mAP50 | mAP50-95 | Precision | Recall |
-|--------------------|-------|----------|-----------|--------|
-| YOLOv8n, 10 epochs | 0.869 | 0.520    | 0.869     | 0.794  |
-| YOLOv8n, 50 epochs | 0.905 | 0.562    | 0.890     | 0.845  |
+Split by source photo, so augmented copies never cross splits.
+
+| Class     | v1 mAP50 (10 ep) | v2 mAP50 (50 ep) | Change |
+|-----------|------------------|------------------|--------|
+| all       | 0.847            | 0.879            | +0.032 |
+| helmet    | 0.939            | 0.948            | +0.009 |
+| no_helmet | 0.902            | 0.924            | +0.022 |
+| vest      | 0.760            | 0.800            | +0.040 |
+| person    | 0.xxx        | 0.846            |   |
+
+v2 overall: precision 0.887, recall 0.817, mAP50-95 0.540.
 
 ![Confusion matrix (v2)](docs/images/v2_confusion_matrix.png)
 

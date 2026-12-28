@@ -3,9 +3,9 @@
 ## Images per split
 | Split | Images | %      |
 |-------|--------|--------|
-| train | 7,164  | 70.0%  |
+| train | 7,165  | 70.0%  |
 | val   | 1,535  | 15.0%  |
-| test  | 1,536  | 15.0%  |
+| test  | 1,535  | 15.0%  |
 | total | 10,235 | 100.0% |
 
 ## Boxes per class (all splits)
@@ -18,3 +18,4 @@
 | total     | 45,154 | 100.0% |
 
 The classes are imbalanced: helmet has about 7.6 times as many boxes as vest.
+
