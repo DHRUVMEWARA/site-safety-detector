@@ -34,14 +34,14 @@ docs/                 # data_sources.md
 ## Results (test split)
 Split by source photo, so augmented copies never cross splits.
 
-| Class     | v1_clean mAP50 (10 ep) | v2_clean mAP50 (50 ep) | Change |
-|-----------|------------------------|------------------------|--------|
-| all       | 0.847                  | 0.879                  | +0.032 |
-| helmet    | 0.939                  | 0.948                  | +0.009 |
-| no_helmet | 0.902                  | 0.924                  | +0.022 |
-| vest      | 0.760                  | 0.800                  | +0.040 |
-| person    | -                      | 0.846                  | -      |
+| Class     | v1_clean mAP50 (n, 10 ep) | v2_clean mAP50 (n, 50 ep) | v3_s mAP50 (s, 50 ep) | v3 vs v2 |
+|-----------|---------------------------|---------------------------|-----------------------|----------|
+| all       | 0.847                     | 0.879                     | 0.901                 | +0.022   |
+| helmet    | 0.939                     | 0.948                     | 0.953                 | +0.005   |
+| no_helmet | 0.902                     | 0.924                     | 0.932                 | +0.008   |
+| vest      | 0.760                     | 0.800                     | 0.851                 | +0.051   |
+| person    | -                         | 0.846                     | 0.868                 | +0.022   |
 
-v2_clean overall: precision 0.887, recall 0.817, mAP50-95 0.540.
+v3_s overall: precision 0.896, recall 0.837, mAP50-95 0.557 (Ultralytics 8.4.272; earlier runs used 8.4.251).
 
 Weakest class: vest. Earlier figures of 0.869 and 0.905 are invalid (train/test leakage); see [docs/baseline.md](docs/baseline.md).
