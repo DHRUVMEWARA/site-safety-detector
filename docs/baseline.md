@@ -10,6 +10,20 @@
 | vest      | 0.760                  | 0.800                  | +0.040 |
 | person    | -                      | 0.846                  | -      |
 
+## v3_s_50ep: YOLOv8s (test split)
+
+| Class     | v2_clean (n) mAP50 | v3_s_50ep (s) mAP50 | Change |
+|-----------|--------------------|---------------------|--------|
+| all       | 0.879              | 0.901               | +0.022 |
+| helmet    | 0.948              | 0.953               | +0.005 |
+| no_helmet | 0.924              | 0.932               | +0.008 |
+| vest      | 0.800              | 0.851               | +0.051 |
+| person    | 0.846              | 0.868               | +0.022 |
+
+v3 overall: precision 0.896, recall 0.837, mAP50-95 0.557.
+
+YOLOv8s, 50 epochs, imgsz 640, batch 16, seed 42, Colab T4, Ultralytics 8.4.272 (v2 runs used 8.4.251). Same leak-free test split (1,535 images). Vest is still the weakest class.
+
 ## Weakest class: vest (v2_clean mAP50 0.800)
 - Vest is the smallest class: 3,487 of 45,154 boxes (7.7%).
 - Only dataset A has vest labels, so any vest visible in a dataset B image is unlabelled (likely cause, not yet checked).
